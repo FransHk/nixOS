@@ -6,6 +6,13 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
 
+  # For programs that require a dynamically linked shared lib. Required because
+  # otherwise, those binaries will look at a /lib/ location that contains no such thing
+  # because in NixOS they would be in the Nix store. For example: UV, Ruff, Pyrefly..
+  programs.nix-ld = {
+    enable = true;
+  };
+
   time.timeZone = "Europe/Amsterdam";
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
