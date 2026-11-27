@@ -35,7 +35,7 @@
       sh = "TERM=xterm-256color ssh";
       untar = "tar -xvf";
       totar = "tar -cvf";
-      nv = "nvim";
+      v = "nvim";
       ml2 = "cd ~/Documents/oddity/ml2/; nix develop;";
     };
   };
