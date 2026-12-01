@@ -87,7 +87,7 @@
     "hypr/hyprpaper.conf".text = ''
       wallpaper {
         monitor = *
-        path = ${../assets/archy.jpg}
+        path = ${../assets/relax_castle.jpg}
       }
       splash = false
     '';
