@@ -36,16 +36,20 @@
       untar = "tar -xvf";
       totar = "tar -cvf";
       v = "nvim";
-      ml2 = "cd ~/Documents/oddity/ml2/; nix develop;";
+      monitor="nix run nixpkgs#nwg-display";
+      ml2 = "cd ~/Documents/oddity/ml2/; nix develop;"; # Caveman devenv
     };
   };
-
+ 
+  # The automatic oddity@ prepend to all ssh connections
   programs.ssh = {
     enable = true;
     matchBlocks."*".user = "oddity";
   };
 
-  # Make sure they share clipboard
+  # Make sure that neovim yanks
+  # are shared with the global unnamed
+  # clipboard.
   programs.neovim = {
     enable = true;
 
@@ -57,9 +61,9 @@
   # Set to a default white cursor with black outline
   home.pointerCursor = {
      enable = true;
-     name = "Vanilla-DMZ"; # Replace with your cursor theme name
-     package = pkgs.vanilla-dmz; # Replace with your cursor package
-     size = 24; # Desired size in pixels
+     name = "Vanilla-DMZ"; 
+     package = pkgs.vanilla-dmz; 
+     size = 24; # px
      gtk.enable = true;
      x11.enable = true;
    };
