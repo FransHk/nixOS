@@ -1,5 +1,9 @@
 { config, pkgs, lib, ... }:
 {
+  imports = [
+    ../modules/remmina.nix
+  ];
+
   home.username = "fransh";
   home.homeDirectory = "/home/fransh";
   home.stateVersion = "26.05";
@@ -40,7 +44,7 @@
       ml2 = "cd ~/Documents/oddity/ml2/; nix develop;"; # Caveman devenv
     };
   };
- 
+
   # The automatic oddity@ prepend to all ssh connections
   programs.ssh = {
     enable = true;
@@ -61,8 +65,8 @@
   # Set to a default white cursor with black outline
   home.pointerCursor = {
      enable = true;
-     name = "Vanilla-DMZ"; 
-     package = pkgs.vanilla-dmz; 
+     name = "Vanilla-DMZ";
+     package = pkgs.vanilla-dmz;
      size = 24; # px
      gtk.enable = true;
      x11.enable = true;
