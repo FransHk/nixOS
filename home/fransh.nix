@@ -11,7 +11,7 @@
   home.packages = with pkgs; [
     waybar hyprlock hyprpaper wofi kitty firefox thunar zed-editor
     grim slurp swappy pavucontrol networkmanagerapplet upower
-    nerd-fonts.jetbrains-mono git wl-clipboard codex gh sshfs nil
+    nerd-fonts.jetbrains-mono git wl-clipboard codex gh sshfs nil nixd
   ];
   fonts.fontconfig.enable = true;
 
