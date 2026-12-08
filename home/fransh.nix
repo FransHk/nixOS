@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 {
   imports = [
-    ../modules/remmina.nix
+    ../modules/remmina.nix # For jumphost access
   ];
 
   home.username = "fransh";
@@ -11,7 +11,7 @@
   home.packages = with pkgs; [
     waybar hyprlock hyprpaper wofi kitty firefox thunar zed-editor
     grim slurp swappy pavucontrol networkmanagerapplet upower
-    nerd-fonts.jetbrains-mono git wl-clipboard codex gh sshfs
+    nerd-fonts.jetbrains-mono git wl-clipboard codex gh sshfs nil
   ];
   fonts.fontconfig.enable = true;
 
