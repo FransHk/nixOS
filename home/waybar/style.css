@@ -5,7 +5,7 @@
   min-height: 0;
 }
 window#waybar { background: transparent; color: #1f2937; }
-#custom-nixicon, #clock, #cpu, #memory, #disk, #pulseaudio, #pulseaudio-slider, #network, #tray {
+#custom-nixicon, #clock, #cpu, #memory, #disk, #battery, #pulseaudio, #pulseaudio-slider, #network, #tray {
   color: #1f2937;
   margin: 6px 0;
   padding: 0 14px;
@@ -17,6 +17,9 @@ window#waybar { background: transparent; color: #1f2937; }
 }
 #custom-nixicon { font-size: 18px; color: #5277c3; padding: 0 16px 0 14px; }
 #clock, #pulseaudio { font-weight: 600; }
+#battery.warning { color: #b45309; }
+#battery.critical { color: #b91c1c; }
+#battery.charging, #battery.plugged { color: #15803d; }
 #pulseaudio { min-width: 55px; }
 #pulseaudio-slider { min-width: 50px; }
 #pulseaudio-slider slider { opacity: 0; min-height: 0; min-width: 0; }

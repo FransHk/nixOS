@@ -8,7 +8,7 @@
   "spacing": 8,
   "modules-left": ["custom/nixicon", "clock", "cpu", "memory", "disk"],
   "modules-center": ["hyprland/workspaces"],
-  "modules-right": ["network", "tray", "pulseaudio/slider", "pulseaudio"],
+  "modules-right": ["network", "battery", "tray", "pulseaudio/slider", "pulseaudio"],
   "custom/nixicon": {
     "format": "",
     "on-click": "wofi --show drun",
@@ -23,6 +23,14 @@
   "cpu": { "format": "{usage}% ", "tooltip-format": "CPU usage {usage}%\\n{cores}" },
   "memory": { "format": "{}% 󰍛", "tooltip-format": "RAM usage: {used} / {total} ({percentage}%)" },
   "disk": { "format": "{percentage_used}% ", "tooltip-format": "Used disk space {used} / {total} ({percentage_used}%)" },
+  "battery": {
+    "format": "{capacity}% {icon}",
+    "format-charging": "{capacity}% 󰂄",
+    "format-plugged": "{capacity}% 󰚥",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "states": { "warning": 30, "critical": 15 },
+    "tooltip-format": "{timeTo}\n{power} W"
+  },
   "hyprland/workspaces": {
     "format": "{icon}",
     "format-icons": { "default": "", "active": "" },
