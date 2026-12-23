@@ -2,8 +2,8 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/base.nix # TODO let's combine this configuration and that of base.nix, it is an arbitrary division
-    ../../modules/laptop.nix
+    ../../modules/base.nix # base configuration shared between devices
+    ../../modules/laptop.nix # laptop specific configuration
   ];
 
   # Install the tailscale and slack packages. These are only used for laptop
@@ -33,13 +33,34 @@
     };
   };
 
+  # Automatically executed when network events occur. This
+  # makes Wi-Fi and ethernet mutually exclusive.
+  networking.networkmanager.dispatcherScripts = [
+    {
+      type = "basic";
+      source = pkgs.writeShellScript "prefer-ethernet" ''
+        export LC_ALL=C
+
+        case "$2" in
+          up|down)
+            if nmcli -t -f TYPE,STATE device status |
+              grep -q '^ethernet:connected$'; then
+              nmcli radio wifi off
+            else
+              nmcli radio wifi on
+            fi
+            ;;
+        esac
+      '';
+    }
+  ];
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.luks.devices."luks-a770e119-ba0a-4fdb-9942-994ec9fb96a8".device = "/dev/disk/by-uuid/a770e119-ba0a-4fdb-9942-994ec9fb96a8";
+
   # Run Electron applications such as Slack natively under Wayland.
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
-
 
 
   # Initialize nixOs service (runs the background tailscale
