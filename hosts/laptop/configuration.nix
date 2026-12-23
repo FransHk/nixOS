@@ -43,11 +43,11 @@
 
         case "$2" in
           up|down)
-            if nmcli -t -f TYPE,STATE device status |
-              grep -q '^ethernet:connected$'; then
-              nmcli radio wifi off
+            if ${pkgs.networkmanager}/bin/nmcli -t -f TYPE,STATE device status |
+              ${pkgs.gnugrep}/bin/grep -q '^ethernet:connected$'; then
+              ${pkgs.networkmanager}/bin/nmcli radio wifi off
             else
-              nmcli radio wifi on
+              ${pkgs.networkmanager}/bin/nmcli radio wifi on
             fi
             ;;
         esac
